@@ -10,8 +10,9 @@ class PhysicsEngine:
     """
     Computes virtual power and related physics signals from ride data.
     """
-    def __init__(self, rider_mass=75, bike_mass=10, cd_a=0.32, crr=0.005, rho=1.225):
+    def __init__(self, rider_mass=75, bike_mass=10, cd_a=0.32, crr=0.005, rho=1.225, drivetrain_efficiency=0.976):
         self.mass = rider_mass + bike_mass
+        self.eta = drivetrain_efficiency  # Martin et al. (1998); power meters measure before the drivetrain
         self.g = 9.81
         self.rho = rho
         self.cd_a = cd_a
@@ -54,6 +55,6 @@ class PhysicsEngine:
         df["p_grav"] = p_grav
         df["p_roll"] = p_roll
 
-        df["virtual_power"] = (p_aero + p_grav + p_roll).clip(lower=0)  # Total virtual power
+        df["virtual_power"] = ((p_aero + p_grav + p_roll) / self.eta).clip(lower=0)  # Total virtual power at the crank
 
         return df

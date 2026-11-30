@@ -15,15 +15,17 @@ from .mining import PatternMiner
 
 class ContextTrainer:
     """
-    High-level API that ties parsing, physics, digital twin, and XAI together.
+    High-level API that ties parsing, physics, HR model, and explanations together.
     """
-    def __init__(self, history_folder, weather_api_key=None, time_delta=60, physics_params=None):
+    def __init__(self, history_folder, weather_api_key=None, time_delta=60, physics_params=None,
+                 min_history_rides=20, min_weather_rides=20):
         self.history_folder = history_folder
         self.parser = DataParser(weather_api_key=weather_api_key, time_delta=time_delta)
         self.cleaner = DataCleaner(self.parser)
         self.engine = PhysicsEngine(**(physics_params or {}))
         self.model = DigitalTwinModel()
-        self.counterfactual = CounterfactualAnalyzer(self.model)
+        self.counterfactual = CounterfactualAnalyzer(self.model, min_weather_rides=min_weather_rides)
+        self.min_history_rides = min_history_rides
         self.rationale = RationaleGenerator()
         self.miner = PatternMiner()
 
@@ -39,11 +41,11 @@ class ContextTrainer:
         df = self.cleaner.to_dataframe(act, weather_data)
         df["ride_id"] = os.path.basename(filepath)
 
-        return self.engine.calculate_virtual_power(df)
+        return self.model.add_lag_features(self.engine.calculate_virtual_power(df))
 
     def fit(self):
         """
-        Train the Digital Twin model on all historical TCX files. This reflects component 2 of the architecture for environmental quantification.
+        Train the HR model on all historical TCX files. This reflects component 2 of the architecture for environmental quantification.
         """
         print(f"Loading history from {self.history_folder}...")
         files = [f for f in os.listdir(self.history_folder) if f.endswith('.tcx')]
@@ -67,6 +69,10 @@ class ContextTrainer:
         score = self.model.train(full_history)
         self.history = full_history
         print(f"Model trained. In-sample R2 (training data, not a validation score): {score:.2f}")
+        if self.model.n_train_rides < self.min_history_rides:
+            print(f"WARNING: only {self.model.n_train_rides} rides in the history (recommended: at least "
+                  f"{self.min_history_rides}); predicted heart rate and drift are unreliable.")
+        self.counterfactual.fit_weather_effect(full_history)
         
         print("Caching history for pattern mining...")
         

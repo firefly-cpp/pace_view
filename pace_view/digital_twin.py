@@ -1,23 +1,45 @@
 """
-Random-forest based digital twin for physiological response modeling.
+Random Forest model of the athlete's heart-rate response (HR model).
 """
 
 from sklearn.ensemble import RandomForestRegressor
 import numpy as np
+import pandas as pd
+
+# Lag-aware default: trailing means of virtual power and speed, elapsed time, elevation, weather
+DEFAULT_FEATURES = ["pv_30s", "pv_120s", "speed_30s", "speed_120s", "elapsed_s", "ele", "temp", "hum"]
+# Default up to 0.2.0, kept for comparison: DigitalTwinModel(features=LEGACY_FEATURES)
+LEGACY_FEATURES = ["virtual_power", "speed_mps", "dist", "temp", "ele", "hum"]
 
 class DigitalTwinModel:
     """
-    Fits a digital twin that predicts heart rate from physics and environment.
+    Fits an HR model that predicts heart rate from physics and environment.
     """
-    def __init__(self):
+    def __init__(self, features=None):
         self.model = RandomForestRegressor(n_estimators=100, max_depth=15, n_jobs=-1, random_state=0)
         self.is_trained = False
         # wind_speed_mps and wind_dir are implicitly included via virtual_power
-        self.features = ["virtual_power", "speed_mps", "dist", "temp", "ele", "hum"]
+        self.features = list(features or DEFAULT_FEATURES)
+        self.n_train_rides = 0
+        self.n_weather_rides = 0
+
+    @staticmethod
+    def add_lag_features(df):
+        """
+        Adds elapsed time and trailing 30-s/120-s means of virtual power and speed to one ride.
+        """
+        t = pd.DatetimeIndex(pd.to_datetime(df["time"]))
+        df["elapsed_s"] = (t - t[0]).total_seconds()
+        for col, name in (("virtual_power", "pv"), ("speed_mps", "speed")):
+            s = pd.Series(df[col].to_numpy(), index=t)
+            for w in (30, 120):
+                roll = s.rolling(f"{w}s", min_periods=1) if t.is_monotonic_increasing else s.rolling(w, min_periods=1)
+                df[f"{name}_{w}s"] = roll.mean().to_numpy()
+        return df
 
     def train(self, df_history):
         """
-        Trains the Digital Twin model to predict heart rate from physics and environment.
+        Trains the HR model to predict heart rate from physics and environment.
         """
         numeric_cols = df_history.select_dtypes(include=["number"]).columns
         if "hr" not in numeric_cols:
@@ -27,7 +49,9 @@ class DigitalTwinModel:
             df_history["hum"] = 50.0
 
         df_clean = df_history.dropna(subset=self.features + ["hr"])
-        
+
+        self.n_train_rides = int(df_clean["ride_id"].nunique()) if "ride_id" in df_clean.columns else 1
+
         if "weather_imputed" in df_clean.columns:
             if df_clean["weather_imputed"].all():
                 # no observed weather, i.e., temp/hum are constant, so their effect cannot be learned
@@ -36,6 +60,9 @@ class DigitalTwinModel:
             else:
                 # skip placeholder weather
                 df_clean = df_clean[~df_clean["weather_imputed"].astype(bool)]
+
+        if "temp" in self.features:
+            self.n_weather_rides = int(df_clean["ride_id"].nunique()) if "ride_id" in df_clean.columns else 1
 
         df_resampled = df_clean.iloc[::30]  # Downsample to every 30th second
 

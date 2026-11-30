@@ -1,7 +1,7 @@
 """Serve only the activity detail page using one TCX file from examples/data.
 
 Unlike the lightweight version, this script runs the ContextTrainer pipeline
-on `examples/data` and uses real digital twin outputs for the rendered page.
+on `examples/data` and uses real HR model outputs for the rendered page.
 
 Run:
     python examples/activity_detail_page_example.py
@@ -109,7 +109,7 @@ def initialize_context_pipeline(history_folder: str):
 def get_context_activity_report(context_state: dict, file_path: str):
     trainer = context_state.get("trainer")
     if trainer is None:
-        return None, context_state.get("error") or "Digital twin model is not available."
+        return None, context_state.get("error") or "HR model is not available."
 
     cache = context_state.setdefault("activity_report_cache", {})
     if file_path in cache:

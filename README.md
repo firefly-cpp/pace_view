@@ -21,11 +21,11 @@
 </p>
 
 PACE-VIEW turns raw TCX rides into decision-ready insights for athletes and coaches.  
-It combines physics-informed modeling, digital-twin prediction, and explainable AI in one interactive dashboard.
+It combines a physics model of cycling, a Random Forest model of the athlete's heart-rate response, and an explanation layer in one interactive dashboard. All environmental explanations are exploratory, model-based estimates, not physiological conclusions.
 
 ### 💪 Why PACE-VIEW?
 - **Dashboard-first workflow**: inspect workload, HR zone mix, efficiency trends, and per-session explanations in one place.
-- **Explainability by design**: use counterfactual analysis, rationale generation, and pattern mining to understand *why* a session felt hard or easy.
+- **Explainability by design**: use scenario comparison, rule-based rationales, and pattern mining to explore which conditions may have made a session harder or easier.
 - **Physics + ML pipeline**: quantify wind/terrain/environmental load and compare expected vs observed physiology.
 - **Modular architecture**: run the full web app or use components independently in scripts.
 
@@ -54,7 +54,7 @@ python examples/full_dashboard.py
 Then open an activity to view detailed explanations and decision-support outputs.
 
 - **Free software**: MIT license
-- **Python versions**: 3.11.x, 3.12.x
+- **Python versions**: 3.11, 3.12, 3.13 (tested with GitHub Actions on Ubuntu, Windows, and macOS)
 - **Documentation**: [https://pace-view.readthedocs.io/en/latest/](https://pace-view.readthedocs.io/en/latest/)
 - **Tested** OS: Windows, Ubuntu, Fedora, Alpine, Arch, macOS. **However, that does not mean it does not work on others**
 
@@ -69,8 +69,8 @@ Classes/modules: `DataParser` ([pace_view/data_parsing.py](pace_view/data_parsin
 This component quantifies external/mechanical load and learns expected physiological behavior from historical rides.  
 Classes/modules: `PhysicsEngine` ([pace_view/physics.py](pace_view/physics.py)), `DigitalTwinModel` ([pace_view/digital_twin.py](pace_view/digital_twin.py)).
 
-### Component 3: XAI
-This component explains deviations with counterfactual reasoning, generates human-readable rationales, and mines global patterns.  
+### Component 3: Explanation Layer
+This component compares predictions under actual and reference conditions (scenario comparison), generates rule-based rationales, and mines global patterns.
 Classes/modules: `CounterfactualAnalyzer` ([pace_view/counterfactual.py](pace_view/counterfactual.py)), `RationaleGenerator` ([pace_view/rationale.py](pace_view/rationale.py)), `PatternMiner` ([pace_view/mining.py](pace_view/mining.py)).
 
 ### Component 4: Interactive Dashboard & Decision Support

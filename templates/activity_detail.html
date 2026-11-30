@@ -23,7 +23,7 @@
         </div>
 
         <div class="card conclusion-card">
-          <div class="conclusion-card__eyebrow">Conclusion</div>
+          <div class="conclusion-card__eyebrow">Summary of rule-based checks</div>
           <p class="conclusion-card__text">{{ activity.explanation }}</p>
           {% if activity.context_error %}
             <p class="activity-notice">{{ activity.context_error }}</p>
@@ -96,7 +96,7 @@
         <div class="card activity-detail-card">
           <div class="card__header">
             <h3 class="card__title">Rationale</h3>
-            <div class="card__pill card__pill--alt">Why this ride felt this way</div>
+            <div class="card__pill card__pill--alt">Exploratory model-based estimates, not physiological conclusions</div>
           </div>
           {% if activity.rationale_items %}
             <div class="rationale-grid">

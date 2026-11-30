@@ -200,7 +200,7 @@ def ensure_context_pipeline(server: Flask):
 def get_context_activity_report(context_state: dict, file_path: str):
     trainer = context_state.get("trainer")
     if trainer is None:
-        return None, context_state.get("error") or "Digital twin model is not available."
+        return None, context_state.get("error") or "HR model is not available."
 
     cache = context_state.setdefault("activity_report_cache", {})
     if file_path in cache:

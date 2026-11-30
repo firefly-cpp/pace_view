@@ -14,7 +14,9 @@ class AthleteConfig:
     h_r_rest: int = 55
     h_r_r_bound = (0.5, 0.6, 0.7, 0.8, 0.9, 1.1)
     coefficient = (1, 2, 3, 4, 5)
-    b: float = 1.92
+    b: float = 1.92  # 1.67 for women
+    a: float = 0.64  # Morton/Banister factor, as in GoldenCheetah's TRIMP Points
+    max_gap_s: float = 10.0  # longer sampling intervals (pauses, recording gaps) count as max_gap_s
 
 
 class DataCleaner:
@@ -136,18 +138,20 @@ class DataCleaner:
 
     def time_in_zones(self, df: pd.DataFrame, config: AthleteConfig) -> dict:
         z = self.assign_zones_hrr(df["h_r"], config)
-        return {f"z{k}_sec": float(df.loc[z == k, "dt_s"].sum()) for k in range(1, 6)}
+        dt = df["dt_s"].clip(upper=config.max_gap_s)
+        return {f"z{k}_sec": float(dt[z == k].sum()) for k in range(1, 6)}
 
     def bannister_trimp(self, df: pd.DataFrame, cfg: AthleteConfig) -> float:
-        dt_min = (df["dt_s"] / 60.0).fillna(0)
+        dt_min = (df["dt_s"].clip(upper=cfg.max_gap_s) / 60.0).fillna(0)
         hrr = self.hrr_intensity(df["h_r"].astype(float), cfg).clip(lower=0, upper=1.2)
-        return float((dt_min * hrr * np.exp(cfg.b * hrr)).sum())
+        return float((cfg.a * dt_min * hrr * np.exp(cfg.b * hrr)).sum())
 
     def edwards_trimp(self, df: pd.DataFrame, cfg: AthleteConfig) -> float:
         z = self.assign_zones_hrr(df["h_r"], cfg)
         total = 0.0
+        dt = df["dt_s"].clip(upper=cfg.max_gap_s)
         for k, coeff in enumerate(cfg.coefficient, start=1):
-            minutes = df.loc[z == k, "dt_s"].sum() / 60.0
+            minutes = dt[z == k].sum() / 60.0
             total += coeff * minutes
         return float(total)
 

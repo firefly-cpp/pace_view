@@ -50,20 +50,26 @@ class RationaleGenerator:
         else:
             rationales["Terrain"] = "NEUTRAL: Terrain was mostly flat/rolling."
 
-        # 3. Thermal rationale (temperature/humidity part of the scenario comparison only)
+        # 3. Thermal rationale (ride-level temperature/humidity effect with 95% confidence interval)
         avg_thermal_penalty = df["env_penalty_thermal_bpm"].mean()
+        ci95 = df.attrs.get("atm_ci95_bpm", 0.0)
         if pd.isna(avg_thermal_penalty):
-            rationales["Atmosphere"] = "NOT ASSESSED: No observed weather data."
-        elif avg_thermal_penalty > self.heat_penalty_bpm:
+            rationales["Atmosphere"] = "NOT ASSESSED: " + df.attrs.get("atm_reason", "No observed weather data.")
+        elif avg_thermal_penalty > self.heat_penalty_bpm and avg_thermal_penalty - ci95 > 0:
             rationales["Atmosphere"] = (
-                f"HEAT STRESS: Model attributes +{avg_thermal_penalty:.1f} bpm to temperature/humidity vs. reference conditions."
+                f"HEAT STRESS (MODEL ESTIMATE): Exploratory estimate of +{avg_thermal_penalty:.1f} bpm (95% CI +/-{ci95:.1f}) "
+                "attributed to temperature/humidity vs. reference conditions; not a physiological diagnosis."
             )
-        elif avg_thermal_penalty < -self.heat_penalty_bpm:
+        elif avg_thermal_penalty < -self.heat_penalty_bpm and avg_thermal_penalty + ci95 < 0:
             rationales["Atmosphere"] = (
-                f"COOLING EFFECT: Model attributes {avg_thermal_penalty:.1f} bpm to temperature/humidity vs. reference conditions."
+                f"COOLING EFFECT (MODEL ESTIMATE): Exploratory estimate of {avg_thermal_penalty:.1f} bpm (95% CI +/-{ci95:.1f}) "
+                "attributed to temperature/humidity vs. reference conditions; not a physiological diagnosis."
             )
         else:
-            rationales["Atmosphere"] = "NEUTRAL: Temperature/humidity effect within 3 bpm of reference conditions."
+            rationales["Atmosphere"] = (
+                f"NEUTRAL: Estimated temperature/humidity effect {avg_thermal_penalty:+.1f} bpm (95% CI +/-{ci95:.1f}), "
+                "within 3 bpm of or not distinguishable from reference conditions."
+            )
 
         return rationales
 
@@ -100,4 +106,5 @@ class RationaleGenerator:
             "Summary_Metrics": self.summarize_metrics(df),
             "Rationales": rationales,
             "Conclusion": self.generate_conclusion(rationales),
+            "Note": "Exploratory, model-based estimates; not established physiological conclusions.",
         }

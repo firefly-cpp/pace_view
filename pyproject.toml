@@ -1,7 +1,8 @@
 [tool.poetry]
 name = "pace_view"
-version = "0.1.0"
+version = "0.3.0"
 description = "Explainable Cycling Intelligence Dashboard"
+license = "MIT"
 authors = ["Sebastian Guertl", "Sebastian Pack", "Iztok Fister Jr.", "Andreas Holzinger"]
 readme = "README.md"
 
@@ -23,14 +24,33 @@ build-backend = "poetry.core.masonry.api"
 
 [project]
 name = "pace_view"
-version = "0.1.0"
+version = "0.3.0"
 description = "Explainable Cycling Intelligence Dashboard"
 readme = "README.md"
-requires-python = ">=3.8"
+license = "MIT"
+requires-python = ">=3.11"
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Operating System :: OS Independent",
+]
 authors = [{name = "Sebastian Pack", email = "sebastian.pack@tugraz.at"}, {name = "Sebastian Guertl", email="sebastian.guertl@tugraz.at"}, {name = "Iztok Fister Jr.", email="iztok@iztok-jr-fister.eu"}, {name = "Andreas Holzinger", email="andreas.holzinger@human-centered.ai"}]
-dependencies = []
+dependencies = [
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "scikit-learn>=1.5",
+  "plotly>=5.20",
+  "tcxreader>=0.4.11",
+  "sport-activities-features>=0.5.4",
+  "niaarm>=0.4.6",
+  "niapy>=2.5",
+]
 
 [project.optional-dependencies]
+dashboard = ["dash>=3.0", "flask>=3.0", "statsmodels>=0.14"]
+test = ["pytest>=8", "pytest-cov>=5"]
 docs = [
   "sphinx",
   "sphinx-rtd-theme",
