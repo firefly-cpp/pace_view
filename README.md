@@ -16,8 +16,8 @@
 <p align="center">
   <img alt="GitHub repo size" src="https://img.shields.io/github/repo-size/firefly-cpp/pace_view">
   <img alt="GitHub commit activity" src="https://img.shields.io/github/commit-activity/w/firefly-cpp/pace_view.svg">
-  <img alt="Average time to resolve an issue" src="http://isitmaintained.com/badge/resolution/firefly-cpp/pace_view.svg" href="http://isitmaintained.com/project/firefly-cpp/pace_view">
-  <img alt="Percentage of issues still open" src="http://isitmaintained.com/badge/open/firefly-cpp/pace-view.svg" href="http://isitmaintained.com/project/firefly-cpp/pace_view">
+  <a href="https://github.com/firefly-cpp/pace_view/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/firefly-cpp/pace_view"></a>
+  <a href="https://github.com/firefly-cpp/pace_view/issues?q=is%3Aissue+is%3Aclosed"><img alt="Closed issues" src="https://img.shields.io/github/issues-closed/firefly-cpp/pace_view"></a>
 </p>
 
 PACE-VIEW turns raw TCX rides into decision-ready insights for athletes and coaches.  
