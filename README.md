@@ -9,7 +9,7 @@
   <img alt="Fedora package" src="https://img.shields.io/fedora/v/python3-pace-view?color=blue&label=Fedora%20Linux&logo=fedora" href="https://src.fedoraproject.org/rpms/python-pace-view">
   <img alt="AUR package" src="https://img.shields.io/aur/version/python-pace-view?color=blue&label=Arch%20Linux&logo=arch-linux" href="https://aur.archlinux.org/packages/python-pace-view">
   <img alt="Packaging status" src="https://repology.org/badge/tiny-repos/python:pace-view.svg" href="https://repology.org/project/python:pace-view/versions">
-  <img alt="GitHub license" src="https://img.shields.io/github/license/firefly-cpp/pace-view.svg" href="https://github.com/firefly-cpp/pace-view/blob/master/LICENSE">
+  <img alt="GitHub license" src="https://img.shields.io/github/license/firefly-cpp/pace-view.svg" href="https://github.com/firefly-cpp/pace-view/blob/main/LICENSE">
   <img alt="Documentation Status" src="https://readthedocs.org/projects/pace-view/badge/?version=latest" href="https://pace-view.readthedocs.io/en/latest/?badge=latest">
 </p>
 
