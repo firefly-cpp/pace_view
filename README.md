@@ -30,18 +30,33 @@ It combines a physics model of cycling, a Random Forest model of the athlete's h
 - **Modular architecture**: run the full web app or use components independently in scripts.
 
 ## 📦 Installation 
-Install PACE-VIEW with pip:
+### Install PACE-VIEW with pip
+Core library (pipeline, models, explanations):
 
 ```
 pip install pace_view
 ```
 
-In case you want to install directly from the source code, use:
+With the interactive dashboard and examples (Dash/Flask):
+
+```
+pip install "pace_view[dashboard]"
+```
+
+### Install directly from the source code:
 
 ```
 git clone https://github.com/firefly-cpp/pace_view.git
 cd pace_view
-poetry build
+python -m venv .venv
+.venv\Scripts\activate        # Linux/macOS: source .venv/bin/activate
+pip install -e ".[dashboard,test]"
+```
+
+Alternatively with Poetry:
+
+```
+poetry install --all-extras
 ```
 
 ### ↗️ Quick start
@@ -102,10 +117,12 @@ Run these from the repository root:
 ## Repository Structure
 
 - `pace_view/` core pipeline modules
-- `data/` sample TCX files for local testing
-- `tests/` pytest unit tests
-- `scripts/` local helpers and experiments
-- `assets/` images and supporting artifacts
+- `examples/` runnable examples (dashboard, single cards, CLI)
+- `examples/data/` sample TCX files used by the examples
+- `templates/` Jinja templates for the activity detail page
+- `assets/` CSS and static assets for the Dash app
+- `tests/` pytest unit tests (fixtures in `tests/data/`)
+- `docs/` Sphinx documentation
 
 ## Core Components
 
