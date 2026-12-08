@@ -6,8 +6,6 @@
   <img alt="PyPI Version" src="https://img.shields.io/pypi/v/pace-view.svg" href="https://pypi.python.org/pypi/pace-view">
   <img alt="PyPI - Python Version" src="https://img.shields.io/pypi/pyversions/pace-view.svg">
   <img alt="PyPI - Downloads" src="https://img.shields.io/pypi/dm/pace-view.svg">
-  <img alt="Fedora package" src="https://img.shields.io/fedora/v/python3-pace-view?color=blue&label=Fedora%20Linux&logo=fedora" href="https://src.fedoraproject.org/rpms/python-pace-view">
-  <img alt="AUR package" src="https://img.shields.io/aur/version/python-pace-view?color=blue&label=Arch%20Linux&logo=arch-linux" href="https://aur.archlinux.org/packages/python-pace-view">
   <img alt="Packaging status" src="https://repology.org/badge/tiny-repos/python:pace-view.svg" href="https://repology.org/project/python:pace-view/versions">
   <a href="https://github.com/firefly-cpp/pace_view/blob/main/LICENSE"><img alt="GitHub license" src="https://img.shields.io/github/license/firefly-cpp/pace_view.svg"></a>
   <img alt="Documentation Status" src="https://readthedocs.org/projects/pace-view/badge/?version=latest" href="https://pace-view.readthedocs.io/en/latest/?badge=latest">
