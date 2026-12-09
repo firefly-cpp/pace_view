@@ -1,6 +1,6 @@
 <h1 align="center">
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-2-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-3-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 🚴‍♂️ PACE-VIEW: Explainable Cycling Intelligence Dashboard
 </h1>
@@ -242,6 +242,7 @@ DOI: [10.3390/app112311452](https://doi.org/10.3390/app112311452)
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/packi05"><img src="https://avatars.githubusercontent.com/u/102313782?v=4&size=100" width="100px" height="100px" alt="Sebastian Pack"/><br /><sub><b>Sebastian Pack</b></sub></a><br /><a href="https://github.com/firefly-cpp/pace_view/issues?q=author%3Apacki05" title="Bug reports">🐛</a> <a href="https://github.com/firefly-cpp/pace_view/commits?author=packi05" title="Code">💻</a> <a href="https://github.com/firefly-cpp/pace_view/commits?author=packi05" title="Documentation">📖</a> <a href="#design-packi05" title="Design">🎨</a> <a href="#maintenance-packi05" title="Maintenance">🚧</a> <a href="#mentoring-packi05" title="Mentoring">🧑‍🏫</a> <a href="#platform-packi05" title="Packaging/porting to new platform">📦</a> <a href="#content-packi05" title="Content">🖋</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/sguertl"><img src="https://avatars.githubusercontent.com/u/9405798?v=4&size=100" width="100px" height="100px" alt="Sebastian Gürtl"/><br /><sub><b>Sebastian Gürtl</b></sub></a><br /><a href="https://github.com/firefly-cpp/pace_view/issues?q=author%3Asguertl" title="Bug reports">🐛</a> <a href="https://github.com/firefly-cpp/pace_view/commits?author=sguertl" title="Code">💻</a> <a href="https://github.com/firefly-cpp/pace_view/commits?author=sguertl" title="Documentation">📖</a> <a href="#design-sguertl" title="Design">🎨</a> <a href="#maintenance-sguertl" title="Maintenance">🚧</a> <a href="#mentoring-sguertl" title="Mentoring">🧑‍🏫</a> <a href="#platform-sguertl" title="Packaging/porting to new platform">📦</a> <a href="#content-sguertl" title="Content">🖋</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="http://www.iztok.xyz"><img src="https://avatars.githubusercontent.com/u/1633361?v=4&size=100" width="100px" height="100px" alt="Iztok Fister Jr."/><br /><sub><b>Iztok Fister Jr.</b></sub></a><br /><a href="https://github.com/firefly-cpp/pace_view/commits?author=firefly-cpp" title="Documentation">📖</a> <a href="#mentoring-firefly-cpp" title="Mentoring">🧑‍🏫</a> <a href="#maintenance-firefly-cpp" title="Maintenance">🚧</a></td>
     </tr>
   </tbody>
 </table>

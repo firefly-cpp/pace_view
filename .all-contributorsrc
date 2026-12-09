@@ -38,6 +38,17 @@
         "platform",
         "content"
       ]
+    },
+    {
+      "login": "firefly-cpp",
+      "name": "Iztok Fister Jr.",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1633361?v=4",
+      "profile": "http://www.iztok.xyz",
+      "contributions": [
+        "doc",
+        "mentoring",
+        "maintenance"
+      ]
     }
   ],
   "contributorsPerLine": 7,
