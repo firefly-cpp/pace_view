@@ -12,10 +12,10 @@ html_theme = "sphinx_rtd_theme"
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = 'Physics-Augmented Contextual Explainer and Visual Interface for Endurance Workflows'
+project = 'Physics-Augmented Contextual Explainer and Visual Interface for Endurance Workloads'
 copyright = '2026, Iztok Fister Jr., Sebastian Gürtl, Sebastian Pack, Andreas Holzinger'
 author = 'Iztok Fister Jr., Sebastian Gürtl, Sebastian Pack, Andreas Holzinger'
-release = '0.1'
+release = '0.2.0'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration

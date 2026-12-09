@@ -42,7 +42,7 @@ Run the full dashboard:
 Then open an activity to view detailed explanations and decision-support outputs.
 
 - **Free software**: MIT license  
-- **Python versions**: 3.8.x, 3.9.x, 3.10.x, 3.11.x, 3.12.x  
+- **Python versions**: 3.11, 3.12, 3.13 (tested with GitHub Actions on Ubuntu, Windows, and macOS)
 - **Documentation**: https://pace-view.readthedocs.io/en/latest/  
 - **Tested OS**: Windows, Ubuntu, Fedora, Alpine, Arch, macOS  
   (This does not imply it will not work on others.)
@@ -175,7 +175,7 @@ Data Flow (High Level)
 1. Parse TCX → activity arrays + weather  
 2. Clean + align → dataframe  
 3. Physics features → headwind, gradient, virtual power  
-4. Digital twin → predicted HR and drift  
+4. HR model → predicted HR and drift  
 5. Counterfactual + rationale → explanation output  
 6. Pattern mining → global rules across rides  
 
