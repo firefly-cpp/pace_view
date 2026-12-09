@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "pace_view"
-version = "0.3.0"
+version = "0.2.0"
 description = "Explainable Cycling Intelligence Dashboard"
 license = "MIT"
 authors = ["Sebastian Guertl", "Sebastian Pack", "Iztok Fister Jr.", "Andreas Holzinger"]
@@ -24,7 +24,7 @@ build-backend = "poetry.core.masonry.api"
 
 [project]
 name = "pace_view"
-version = "0.3.0"
+version = "0.2.0"
 description = "Explainable Cycling Intelligence Dashboard"
 readme = "README.md"
 license = "MIT"
