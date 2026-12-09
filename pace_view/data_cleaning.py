@@ -246,6 +246,7 @@ class DataCleaner:
         Build plotly figures for the dashboard.
         """
         weekly_z_hours = self.hr_zones_summary(total_summary, period)
+        weekly_z_hours["category"] = weekly_z_hours["category"].str.replace("_sec", "", regex=False).str.upper()  # z1_sec -> Z1
         figuero1 = plotlyy.pie(
             weekly_z_hours,
             names="category",
@@ -301,6 +302,7 @@ class DataCleaner:
             total_summary,
             x="avg_h_r",
             y="speed_kmh",
+            labels={"avg_h_r": "Avg HR (bpm)", "speed_kmh": "Avg speed (km/h)", "month": "Month"},
             color="month",
             trendline="ols",
         )
