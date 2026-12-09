@@ -1,0 +1,33 @@
+{
+  "files": [
+    "README.md"
+  ],
+  "imageSize": 100,
+  "commit": false,
+  "commitType": "docs",
+  "commitConvention": "angular",
+  "contributors": [
+    {
+      "login": "packi05",
+      "name": "Sebastian Pack",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102313782?v=4",
+      "profile": "https://github.com/packi05",
+      "contributions": [
+        "bug",
+        "code",
+        "doc",
+        "design",
+        "maintenance",
+        "mentoring",
+        "platform",
+        "content"
+      ]
+    }
+  ],
+  "contributorsPerLine": 7,
+  "skipCi": true,
+  "repoType": "github",
+  "repoHost": "https://github.com",
+  "projectName": "pace_view",
+  "projectOwner": "firefly-cpp"
+}
