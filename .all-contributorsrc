@@ -56,5 +56,6 @@
   "repoType": "github",
   "repoHost": "https://github.com",
   "projectName": "pace_view",
-  "projectOwner": "firefly-cpp"
+  "projectOwner": "firefly-cpp",
+  "badgeTemplate": "<a href=\"#-contributors\"><img alt=\"All Contributors\" src=\"https://img.shields.io/badge/all_contributors-<%= contributors.length %>-orange.svg\"></a>"
 }

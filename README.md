@@ -1,7 +1,4 @@
 <h1 align="center">
-<!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-3-orange.svg?style=flat-square)](#contributors-)
-<!-- ALL-CONTRIBUTORS-BADGE:END -->
 🚴‍♂️ PACE-VIEW: Explainable Cycling Intelligence Dashboard
 </h1>
 
@@ -15,6 +12,9 @@
 </p>
 
 <p align="center">
+   <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
+  <a href="#-contributors"><img alt="All Contributors" src="https://img.shields.io/badge/all_contributors-3-orange.svg"></a>
+  <!-- ALL-CONTRIBUTORS-BADGE:END -->
   <img alt="GitHub repo size" src="https://img.shields.io/github/repo-size/firefly-cpp/pace_view">
   <img alt="GitHub commit activity" src="https://img.shields.io/github/commit-activity/w/firefly-cpp/pace_view.svg">
   <a href="https://github.com/firefly-cpp/pace_view/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/firefly-cpp/pace_view"></a>
