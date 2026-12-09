@@ -285,6 +285,7 @@ class DataCleaner:
             fig2_df,
             x="date",
             y="speed_kmh_per_avg_h_r",
+            labels={"date": "Date", "speed_kmh_per_avg_h_r": "Cardiac efficiency (km/h per bpm)"},
             **fig2_kwargs,
         )
 
@@ -292,7 +293,7 @@ class DataCleaner:
             x=fig2_df["date"],
             y=rolling,
             mode="lines",
-            name=f"{window_days}D rolling trend",
+            name=f"{window_days}-day rolling trend",
             customdata=line_custom_data,
         )
 
