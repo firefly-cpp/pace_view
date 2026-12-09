@@ -8,7 +8,7 @@ import pandas as pd
 
 # Lag-aware default: trailing means of virtual power and speed, elapsed time, elevation, weather
 DEFAULT_FEATURES = ["pv_30s", "pv_120s", "speed_30s", "speed_120s", "elapsed_s", "ele", "temp", "hum"]
-# Default up to 0.2.0, kept for comparison: DigitalTwinModel(features=LEGACY_FEATURES)
+# Default up to 0.1.0, kept for comparison: DigitalTwinModel(features=LEGACY_FEATURES)
 LEGACY_FEATURES = ["virtual_power", "speed_mps", "dist", "temp", "ele", "hum"]
 
 class DigitalTwinModel:
