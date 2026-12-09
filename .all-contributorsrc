@@ -22,6 +22,22 @@
         "platform",
         "content"
       ]
+    },
+    {
+      "login": "sguertl",
+      "name": "Sebastian Gürtl",
+      "avatar_url": "https://avatars.githubusercontent.com/u/9405798?v=4",
+      "profile": "https://github.com/sguertl",
+      "contributions": [
+        "bug",
+        "code",
+        "doc",
+        "design",
+        "maintenance",
+        "mentoring",
+        "platform",
+        "content"
+      ]
     }
   ],
   "contributorsPerLine": 7,
