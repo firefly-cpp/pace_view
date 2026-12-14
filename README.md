@@ -178,6 +178,33 @@ api_key = os.getenv("WEATHER_API_KEY")
 ```
 
 
+## Calibrating the physics model (rider constants and wind)
+ 
+Virtual power is computed with default constants for a generic road cyclist: rider 75 kg, bicycle 10 kg, drag area `cd_a` 0.32 m², rolling resistance `crr` 0.005, air density `rho` 1.225 kg/m³, and drivetrain efficiency 0.976. On real data, virtual power deviates from measured power by rider-specific amounts, so set the constants for each athlete:
+ 
+```python
+from pace_view.core import ContextTrainer
+ 
+trainer = ContextTrainer(
+    "path/to/rides",
+    physics_params={
+        "rider_mass": 68,  # kg, the athlete's body mass
+        "bike_mass": 8,    # kg, bicycle and equipment
+        "cd_a": 0.30,      # m², about 0.25 (low, aerodynamic position) to 0.40 (upright)
+        "crr": 0.004,      # about 0.003 (race tyres, smooth asphalt) to 0.008 (rough roads)
+        "rho": 1.20,       # kg/m³, lower at altitude and in hot weather
+    },
+)
+trainer.fit()
+```
+ 
+1. **Masses first.** Enter the athlete's body mass and the mass of the bicycle and equipment. On the example rides, 10 kg more or less changes the mean virtual power by about 8%.
+2. **Drag and rolling resistance, if you have a power meter.** `fit()` writes `history_cache.csv` to the ride folder, with `time`, `ride_id`, `speed_mps`, `grad` (gradient), and `virtual_power` for every trackpoint. Compare `virtual_power` with your measured power on flat sections (`abs(grad) < 0.02`). If virtual power is too low or too high mainly at high speeds, increase or decrease `cd_a`; if mainly at low speeds, adjust `crr`. Fit again and repeat until both agree on average.
+3. **Wind.** Wind enters virtual power only if weather data are available. Either set `WEATHER_API_KEY` (see above), or put a file `<ride>.tcx.weather.csv` next to each TCX file, with one row per trackpoint and the columns `temp` (°C), `hum` (%), `wspd` (km/h), and `wdir` (degrees, the direction the wind blows from), for example from a nearby weather station. Without weather data, wind is treated as calm, so rides in strong wind deviate more.
+ 
+All results of PACE-VIEW are exploratory, model-based estimates. Calibration reduces, but does not remove, the uncertainty of virtual power.
+
+
 ## 🖼️ Dashboard Preview
 
 These screenshots show the main views provided by the example dashboard and activity detail page.
